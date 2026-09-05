@@ -26,6 +26,14 @@ uv sync
 
 Python 3.12+. Depends only on `torch` and `yamale`.
 
+## Building
+
+To build this package into a wheel symply run:
+
+```bash
+uv run setup.py bdist_wheel
+```
+
 ## The pieces
 
 ### Describing an interface
