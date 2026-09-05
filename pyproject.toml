@@ -1,5 +1,5 @@
 [project]
-name = "ptsv"
+name = "ptsv_BlightedIris"
 version = "0.1.0"
 description = "Describe hardware as PyTorch modules and generate SystemVerilog from them"
 readme = "README.md"
@@ -7,5 +7,14 @@ requires-python = ">=3.12"
 dependencies = [
     "setuptools>=83.0.0",
     "torch>=2.12.0",
+    "twine>=7.0.0",
     "yamale>=6.1.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/BlightedIris/ptsv"
+Issues = "https://github.com/pypa/BlightedIris/ptsv/issues"
+
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
