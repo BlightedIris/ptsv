@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ptsv"
-version = "0.1.2"
+version = "0.1.3"
 description = "PyTorch to SystemVerilog generator"
 readme = "README.md"
 requires-python = ">=3.12"
-license = "GNU"
+license = "GPL-3.0-or-later"
 licence-files = ["LICENSE"]
 authors = [{ name = "Ricardo Carvalho" }]
 dependencies = [
