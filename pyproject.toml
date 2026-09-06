@@ -3,15 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-<<<<<<< HEAD
-name = "ptsv_BlightedIris"
-version = "0.1.0"
-description = "Describe hardware as PyTorch modules and generate SystemVerilog from them"
-=======
 name = "ptsv"
-version = "0.1.1"
+version = "0.1.2"
 description = "PyTorch to SystemVerilog generator"
->>>>>>> 05ad26d (Bumped to version 0.1.1)
 readme = "README.md"
 requires-python = ">=3.12"
 license = "GNU"
