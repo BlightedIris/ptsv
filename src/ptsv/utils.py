@@ -1,9 +1,11 @@
-import torch
-from pathlib import Path
-import sys
 import importlib.util
 import inspect
+import sys
 from logging import getLogger
+from pathlib import Path
+
+import torch
+
 from ptsv.classes import SvIO, SvParameter
 
 logger = getLogger(__name__)
@@ -31,9 +33,11 @@ def export_model(model, export_dir: Path):
     except TypeError:
         module = sys.modules.get(model.__class__.__module__)
         if not module:
-            raise ModuleNotFoundError(name=model.__class__, path=model.__class__.__module__)
+            raise ModuleNotFoundError(
+                name=model.__class__, path=model.__class__.__module__
+            )
         location = module.__file__
-    
+
     output_dict = {
         "state_dict": model.state_dict(),
         "class_name": model.__class__.__name__,
@@ -79,13 +83,13 @@ def load_model(path):
 
     if not spec:
         raise Exception("Failed to import spec.\nModel Loading Failed.")
-    
+
     module = importlib.util.module_from_spec(spec)
     sys.modules[data["class_name"]] = module
-    
+
     if not spec.loader:
         raise Exception("Failed to import spec.\nModel Loading Failed.")
-    
+
     spec.loader.exec_module(module)
     cls = getattr(module, data["class_name"])
     model = cls(**data["init_props"])

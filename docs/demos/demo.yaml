@@ -1,0 +1,4 @@
+# Generation settings, read by ptsv.CompilerConfig. See the training loop demo.
+export_dir: ./build/rtl
+network_name: snn_top
+modules_folder: ./build/modules

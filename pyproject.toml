@@ -1,20 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
+<<<<<<< HEAD
 name = "ptsv_BlightedIris"
 version = "0.1.0"
 description = "Describe hardware as PyTorch modules and generate SystemVerilog from them"
+=======
+name = "ptsv"
+version = "0.1.1"
+description = "PyTorch to SystemVerilog generator"
+>>>>>>> 05ad26d (Bumped to version 0.1.1)
 readme = "README.md"
 requires-python = ">=3.12"
+license = "GNU"
+licence-files = ["LICENSE"]
+authors = [{ name = "Ricardo Carvalho" }]
 dependencies = [
-    "setuptools>=83.0.0",
-    "torch>=2.12.0",
-    "twine>=7.0.0",
-    "yamale>=6.1.0",
+    "torch>=2.2",
+    "numpy>=1.24",
 ]
+
+[project.scripts]
+ptsv = "ptsv.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ptsv"]
 
 [project.urls]
 Homepage = "https://github.com/BlightedIris/ptsv"
-Issues = "https://github.com/pypa/BlightedIris/ptsv/issues"
+Issues = "https://github.com/BlightedIris/ptsv/issues"
 
-[build-system]
-requires = ["setuptools >= 77.0.3"]
-build-backend = "setuptools.build_meta"
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"

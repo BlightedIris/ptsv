@@ -1,9 +1,11 @@
-import torch
-import torch.nn as nn
 import math
 from math import floor
 from random import randint
+
+import torch
 import torch.nn.functional as F
+from torch import nn
+
 
 def build_random_mask(
     in_features: int, out_features: int, sparsity: float
@@ -54,14 +56,9 @@ class MaskedLinear(nn.Module):
 
     def __init__(self, in_features, out_features, sparsity):
         super().__init__()
-        
+
         mask = build_random_mask(in_features, out_features, sparsity)
 
-        # Built on whatever device torch defaults to, like every other module
-        # here, so a freshly constructed model is on one device and `.to(...)`
-        # is the single place that choice is made. Forcing cuda here put the
-        # parameters on the GPU while the mask buffer stayed on the CPU, and
-        # forward() then failed on any machine that had a GPU at all.
         factory_kwargs = {"dtype": mask.dtype}
 
         self.in_features = in_features
@@ -88,8 +85,6 @@ class MaskedLinear(nn.Module):
             nn.init.uniform_(self.biases, -bound, bound)
 
     def forward(self, input):
-        # The mask is a buffer, so `.to(device)` carries it along with the
-        # parameters; matching dtype is all that is left to do here.
         masked_weight = self.weights * self.mask.to(dtype=self.weights.dtype)
         return F.linear(input, masked_weight, self.biases)
 

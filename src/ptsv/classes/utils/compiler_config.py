@@ -1,8 +1,9 @@
-from dataclasses import dataclass
-from yamale import make_data
-from pathlib import Path
-from logging import getLogger
 import typing
+from dataclasses import dataclass
+from logging import getLogger
+from pathlib import Path
+
+from yamale import make_data
 
 logger = getLogger(__name__)
 
@@ -11,7 +12,7 @@ logger = getLogger(__name__)
 class CompilerConfig:
     export_dir: Path | str = None
     config_yaml: Path | str = None
-    network_name: str = str()
+    network_name: str = ""
     modules_folder: Path | str = None
 
     def __post_init__(self):

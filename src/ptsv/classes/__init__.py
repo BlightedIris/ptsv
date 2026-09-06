@@ -5,8 +5,8 @@ from .primitives.neuron import _Neuron, _NeuronInterface
 from .utils.compiler_config import CompilerConfig
 from .utils.interface import (
     InterfaceMismatch,
-    SvIO,
     SvInput,
+    SvIO,
     SvOutput,
     SvParameter,
     SvParameters,

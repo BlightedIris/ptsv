@@ -2,3 +2,9 @@ build/**
 dist/**
 __pycache__/**
 *.egg-info
+setup.py
+*.toml
+Session.vim
+docs/demos/build/
+docs/demos/weights/
+docs/demos/data/

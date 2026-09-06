@@ -64,8 +64,10 @@ from ptsv import SvInput, SvOutput, SvParameter, _Interface
 interface = _Interface(
     name="my_module",
     params=[SvParameter(type="int", name="WIDTH", value=8)],
-    io=[SvInput(name="clk", size="logic"),
-        SvOutput(name="out", size="logic [WIDTH-1:0]")],
+    io=[
+        SvInput(name="clk", size="logic"),
+        SvOutput(name="out", size="logic [WIDTH-1:0]"),
+    ],
     sv=Path("rtl/my_module.sv"),
 )
 ```
@@ -128,6 +130,28 @@ kept for experimentation and say so.
 `load_model` reads that back by importing the original class and re-running its
 constructor. `CompilerConfig` reads generation settings from YAML, and
 `python -m ptsv` turns an exported model into a design.
+
+## The demos
+
+`docs/demos` has three notebooks, and a small spiking network in `demo_snn.py`
+that all of them import. That model is written entirely out of the primitives -
+`LifNeuron` is a `_Neuron`, `SpikingLayer` is a `_Layer`, `SpikingNetwork` is a
+`_Network` - so the demos show the package rather than a torch model that
+happens to sit next to it.
+
+| | |
+| --- | --- |
+| `neuron_demo.ipynb` | one neuron over 100 timesteps, the RTL it emits, the interface check catching a disagreement, and the integer reference |
+| `network_demo.ipynb` | layers and a network, lateral inhibition, splitting a layer across cores, and generating the whole design |
+| `training_loop_demo.ipynb` | training it on MNIST, then exporting and compiling the trained model |
+
+The classes live in `demo_snn.py` rather than in the notebooks because
+`export_model` records the file a model's class came from, and `load_model`
+imports it back: a class defined in a notebook cell has no file to record.
+
+The notebooks add this repository's parent directory to `sys.path` if `ptsv`
+is not installed, and they need `matplotlib` on top of the package's own
+dependencies (plus `torchvision` for the MNIST demo).
 
 ## What belongs here, and what does not
 
