@@ -1,5 +1,7 @@
 # ptsv
 
+#TODO: README is out of date - update
+
 **P**y**T**orch to **S**ystem**V**erilog. Describe a network as ordinary
 `torch` modules, train it, and have the same objects write the hardware.
 
